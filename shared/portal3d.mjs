@@ -1,0 +1,15 @@
+export function portal(canvas,color){
+ const gl=canvas.getContext("webgl",{alpha:true,antialias:false});if(!gl)return null;
+ const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
+ const program=gl.createProgram();
+ gl.attachShader(program,shader(gl.VERTEX_SHADER,"attribute vec3 p; uniform float t; uniform float pitch; uniform float aspect; varying float shade; void main(){float c=cos(t),s=sin(t);vec3 q=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);q=vec3(q.x,cos(pitch)*q.y-sin(pitch)*q.z,sin(pitch)*q.y+cos(pitch)*q.z);float d=4.0+q.z;shade=0.65+0.35*cos(q.z*2.0);gl_Position=vec4(q.x*2.2/aspect,q.y*2.2,d-0.2,d);}"));
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,"precision mediump float;uniform vec3 tint;varying float shade;void main(){gl_FragColor=vec4(tint*shade,0.9);}"));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ let yaw=0,pitch=.2;const parent=canvas.parentElement;parent.addEventListener("pointermove",e=>{const r=parent.getBoundingClientRect();yaw=((e.clientX-r.left)/r.width-.5)*2;pitch=((e.clientY-r.top)/r.height-.5)*1.4;});
+ const vertices=[];const line=(a,b)=>vertices.push(...a,...b);const point=(u,v)=>[(1.05+.23*Math.cos(v))*Math.cos(u),(1.05+.23*Math.cos(v))*Math.sin(u),.23*Math.sin(v)];
+ for(let i=0;i<48;i++)for(let j=0;j<8;j++){const u=i*Math.PI/24,v=j*Math.PI/4;line(point(u,v),point(u+Math.PI/24,v));line(point(u,v),point(u,v+Math.PI/4));}
+ for(let ring=0;ring<3;ring++)for(let i=0;i<64;i++){const p=a=>{const r=1.48+ring*.12;return [r*Math.cos(a),r*Math.sin(a)*Math.cos(ring*.65),r*Math.sin(a)*Math.sin(ring*.65)];};line(p(i*Math.PI/32),p((i+1)*Math.PI/32));}
+ const top=[0,.65,0],bottom=[0,-.65,0],eq=[[.4,0,0],[0,0,.4],[-.4,0,0],[0,0,-.4]];eq.forEach((p,i)=>{line(top,p);line(bottom,p);line(p,eq[(i+1)%4]);});
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.uniform3fv(gl.getUniformLocation(program,"tint"),color);
+ const time=gl.getUniformLocation(program,"t"),aspect=gl.getUniformLocation(program,"aspect"),tilt=gl.getUniformLocation(program,"pitch");let checked=false;
+ return t=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||gl.isContextLost())return;const d=Math.min(devicePixelRatio||1,1);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(time,t*.0006+.5+yaw);gl.uniform1f(tilt,pitch);gl.uniform1f(aspect,w/h);gl.drawArrays(gl.LINES,0,vertices.length/3);if(!checked){canvas.dataset.rendered=String(gl.getError()===gl.NO_ERROR);checked=true;}};
+}

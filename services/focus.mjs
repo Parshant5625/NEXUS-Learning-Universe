@@ -1,0 +1,1 @@
+export function remaining(deadline,now=Date.now()){return Math.max(0,Math.ceil((deadline-now)/1000));}export function duration(minutes){const n=Number(minutes);return Number.isInteger(n)&&n>=1&&n<=120?n*60000:0;}

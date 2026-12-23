@@ -1,0 +1,1 @@
+export function questions(text){return text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>20).slice(0,10).flatMap(s=>{const m=s.match(/\b[a-zA-Z]{5,}\b/g);if(!m)return [];const answer=m.reduce((a,b)=>b.length>a.length?b:a);return [{prompt:s.replace(answer,"_____"),answer}];});}export function grade(a,b){return a.trim().toLowerCase()===b.trim().toLowerCase();}

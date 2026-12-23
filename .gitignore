@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+node_modules/
+dist/
+/dist-production/
+/vendor/webllm.mjs
+/vendor/webllm.mjs.LEGAL.txt
+/vendor/three.core.js
+/vendor/three.module.js

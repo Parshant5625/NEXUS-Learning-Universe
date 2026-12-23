@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at);
+CREATE TABLE IF NOT EXISTS oauth_flows(state_hash TEXT PRIMARY KEY,verifier TEXT NOT NULL,expires_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS flows_expiry ON oauth_flows(expires_at);
+CREATE TABLE IF NOT EXISTS workspaces(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,revision INTEGER NOT NULL DEFAULT 0,payload TEXT NOT NULL CHECK(length(payload)<=65536),updated_at INTEGER NOT NULL);CREATE TABLE IF NOT EXISTS auth_limits(key TEXT NOT NULL,bucket INTEGER NOT NULL,count INTEGER NOT NULL,PRIMARY KEY(key,bucket)); CREATE INDEX IF NOT EXISTS auth_limits_bucket ON auth_limits(bucket);
+CREATE TABLE IF NOT EXISTS challenges(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,day TEXT NOT NULL,expires_at INTEGER NOT NULL,submitted INTEGER NOT NULL DEFAULT 0,correct_ids TEXT NOT NULL DEFAULT '[]'); CREATE INDEX IF NOT EXISTS challenges_user_day ON challenges(user_id,day); CREATE TABLE IF NOT EXISTS verified_rewards(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,question_id TEXT NOT NULL,day TEXT NOT NULL,xp INTEGER NOT NULL CHECK(xp=10),PRIMARY KEY(user_id,question_id)); CREATE INDEX IF NOT EXISTS rewards_user_day ON verified_rewards(user_id,day);
+
+CREATE TRIGGER IF NOT EXISTS award_verified AFTER UPDATE OF submitted ON challenges WHEN OLD.submitted=0 AND NEW.submitted=1 BEGIN INSERT OR IGNORE INTO verified_rewards(user_id,question_id,day,xp) SELECT NEW.user_id,value,NEW.day,10 FROM json_each(NEW.correct_ids) WHERE value NOT IN (SELECT question_id FROM verified_rewards WHERE user_id=NEW.user_id) LIMIT (SELECT MAX(0,10-COUNT(*)) FROM verified_rewards WHERE user_id=NEW.user_id AND day=NEW.day); END;

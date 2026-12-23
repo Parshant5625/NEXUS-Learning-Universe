@@ -1,0 +1,1 @@
+import {evidence} from "../services/tutor.mjs";import {$,read,node,nav} from "../shared/workspace.mjs";nav();$("form").onsubmit=e=>{e.preventDefault();const hits=evidence($("query").value,read().savedSummaries||[]);$("output").replaceChildren(...(hits.length?hits.map(h=>node("p",h.text)):[node("p","No matching evidence. Add relevant notes or use Discovery Realm.")]));};

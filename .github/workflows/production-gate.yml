@@ -1,0 +1,54 @@
+name: Production artifact gate
+on:
+  push:
+    branches: [main, next/multipage]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gated-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node mastery-test.mjs
+      - run: node daily-test.mjs
+      - run: node personalization-test.mjs
+      - run: node progression-test.mjs
+      - run: node quests-test.mjs
+      - run: node boss-test.mjs
+      - run: node realm-progression-test.mjs
+      - run: node backend-test.mjs
+      - run: node auth-test.mjs
+      - run: node sync-test.mjs
+      - run: node limits-test.mjs
+      - run: node rewards-test.mjs
+      - run: node privacy-test.mjs
+      - run: node security-race.mjs
+      - run: node build-production.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gated-production
+          path: dist-production/
+          retention-days: 1
+  deploy:
+    if: false # Release locked pending Phase 10 acceptance
+    needs: gated-build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gated-production
+          path: dist-production
+      - run: test ! -e dist-production/vendor/webllm.mjs && test -f dist-production/index.html
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc

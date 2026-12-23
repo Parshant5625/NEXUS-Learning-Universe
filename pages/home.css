@@ -1,0 +1,1 @@
+body{background:radial-gradient(ellipse at 75% 10%,#3b295b,transparent 55%),#080d19}.cards a{min-height:125px;transition:transform .2s,border-color .2s}.cards a:hover{transform:translateY(-4px);border-color:#b5a1ff}@media(prefers-reduced-motion:reduce){.cards a{transition:none}}

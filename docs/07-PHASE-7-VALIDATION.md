@@ -1,0 +1,7 @@
+# Phase 7 functional acceptance
+
+Status: functional milestone accepted; infrastructure and Phase 6 compliance remain open.
+
+Evidence: 2ee4788 dashboard 4/4 unit checks and desktop/mobile; 62e48e2 mastery 8/8 and adaptive browser 2/2, regression 16/16; ea238fc daily plan 7/7 and desktop/mobile navigation 2/2; aee95f8 personalization 7/7, simulated prompt integration and selective deletion desktop/mobile 2/2, regression 16/16 (PID 38232 exit 0), production isolation passed. Remote branch matched aee95f855ba14a42f42df26a5dfd46485a59ca39. CI runs 51253157486, 51253457859 and 51253708152 completed successfully. Actual Ollama UI test PID 16800 exit 0, 15.12 seconds, profile goal Learn Python basics and 40% recall; request contained goal and response explained variable name storing John. No paid service used.
+
+Limitations: mastery is recall accuracy, adaptive difficulty uses answer length, scheduling uses fixed intervals, analytics use recent attempts, personalization is prompt context not retraining. Actual local inference smoke test does not establish pedagogical efficacy or browser personalized inference parity. Learning data is device-local. Production build excludes WebLLM; CI artifact gate verified, Cloudflare credentials and existing automatic deployment settings not verified, no live deployment performed. Phase 6 exact TVM/native WASM/model artifact compliance remains open; development repository retains bundle. Phase 7 functional closure does not waive these blockers.

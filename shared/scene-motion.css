@@ -1,0 +1,7 @@
+/* Original layered cinematic scenery; no external media requests. */
+.cinema-hero:before{transform:scale(1.06);animation:scene-drift 24s ease-in-out infinite alternate}
+.cinema-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 40%,transparent 15%,#080d1933 65%,#080d1988),linear-gradient(120deg,transparent 40%,#ffffff0b 50%,transparent 60%);background-size:100% 100%,220% 100%;animation:scene-light 16s linear infinite}
+@keyframes scene-drift{from{transform:scale(1.06) translateX(-1%)}to{transform:scale(1.15) translateX(1%)}}
+@keyframes scene-light{from{background-position:center,100% 0}to{background-position:center,-100% 0}}
+body[data-motion=off] .cinema-hero:before,body[data-motion=off] .cinema-hero:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.cinema-hero:before,.cinema-hero:after{animation:none}}

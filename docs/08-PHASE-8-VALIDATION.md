@@ -1,0 +1,7 @@
+# Phase 8 functional acceptance
+
+All six implementation milestones and integrated functional acceptance passed locally. Commits 272606c, a2f345c, 226a67d, 627d295, c564208. CI 51254868355 succeeded for 627d295; final hardening CI pending at documentation time.
+
+39 unit assertions passed (progression 9, quests 12, boss 9, realm 9). PID 5176: desktop 1440 and mobile viewport 390 complete pipeline passed: repeated boss questions rejected, five correct unique answers earned 50 XP, daily quest completed, first victory, 100% recall, Initiate rank and achievement in rendered 3D world, selective game reset preserved assessment history. Page regression 16/16, document regression 4/4. Production isolation passed. Acceptance script phase8-acceptance.cjs retained.
+
+Audit: boss minimum now uses unique normalized questions; separate confirmed game reset removes reward history, XP, victories and achievements. Local storage contains normalized question text, not cryptographic hashes. Local controls are not tamper-proof; paraphrases, fabricated material, clock changes, multiple tabs and storage editing remain possible. Boss difficulty is count/threshold based, skill branches independent, cosmetic world upgrades only, physical mobile untested. No paid services introduced. Cloudflare credentials/automatic deployment enforcement and Phase 6 redistribution compliance remain open; production unchanged.

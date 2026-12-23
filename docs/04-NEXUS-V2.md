@@ -1,0 +1,8 @@
+# NEXUS V2 — multi-page rebuild
+Keep main deployed while next/multipage is developed. Preserve local storage and legacy workflows.
+Routes: home (world map), tutor, notes, trials, missions, archive, research, focus, profile.
+Each route owns its HTML, CSS, controller and domain service. Shared navigation, tokens, persistence and accessibility. Server API modules only for operations requiring a server; never expose secrets. Cloudflare Worker static assets plus optional bounded API routes; no paid plan. No claim of AI until real model is integrated.
+Phase A: navigation shell, research and focus vertical slices; B: migrate legacy tools and test data compatibility; C: original cinematic artwork, licensed media manifest and WebGL with reduced-motion fallback; D: document parsing and retrieval; E: optional free-quota LLM and secure accounts; F: integration tests, staging and release.
+Design references (inspiration only): https://dribbble.com/shots/27740436-NARUTO-VERSE-Anime-Fan-Experience-Web-UI-UX-Design ; https://www.fanny.dev/projects/itachi-landing-page/ ; https://github.com/Edge-J/Character-Selection-Portfolio-Website ; https://dev.to/bharath_d_2005/bring-anime-to-life-on-the-web-how-i-built-an-interactive-one-piece-website-with-gsap-7a0
+Media: use original artwork or individually verified commercial-compatible licenses, credit authors, keep manifest. Link official educational videos rather than downloading unauthorized clips. Openverse and Wikimedia Commons are discovery sources, not blanket licenses.
+Release gates: no broken links, keyboard/mobile navigation, persistence, no exposed secrets, tests, zero billing, live smoke tests. No merge until reviewed.

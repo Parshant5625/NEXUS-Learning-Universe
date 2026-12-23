@@ -1,0 +1,6 @@
+{
+  "name": "ai-study-assistant",
+  "compatibility_date": "2026-12-23",
+  "assets": {"directory": "./dist-production"},
+  "workers_dev": true
+}

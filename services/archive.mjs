@@ -1,0 +1,1 @@
+export function schedule(c,known,now=Date.now()){const interval=known?Math.min(90,Math.max(1,(c.interval||0)*2)):1;return {...c,interval,due:now+interval*86400000,reviews:(c.reviews||0)+1};}

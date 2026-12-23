@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Assistant</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="realm.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="shell">
+    <nav class="realm-nav" aria-label="Study navigation"><span class="realm-brand">NEXUS / STUDY</span><a href="#tutorPanel">Tutor</a><a href="#summaryPanel">Notes</a><a href="#quizPanel">Trials</a><a href="#syllabusPanel">Missions</a><a href="#advancedPanel">Archive</a><select id="realmSelect" class="realm-switch" aria-label="Visual realm"><option value="ocean">Ocean voyage</option><option value="ember">Chakra forge</option><option value="spirit">Spirit eclipse</option></select><button id="motionToggle" type="button">Pause effects</button></nav><header class="hero panel"><canvas id="realmScene" class="realm-scene" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="eyebrow">NEXUS / THE LEARNING REALM</p>
+        <h1>Awaken your potential.</h1><p class="realm-caption">AI STUDY ASSISTANT / LOCAL-FIRST EDITION</p>
+        <p class="hero-text">
+          Explain difficult concepts, summarize class notes, generate quizzes, and stay on top
+          of your syllabus from one study dashboard.
+        </p>
+        <div class="hero-actions">
+          <button id="focusOnTutorBtn" class="primary-btn" type="button">Start Tutoring</button>
+          <button id="populateDemoBtn" class="secondary-btn" type="button">Load Demo Content</button>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-meter">
+          <div id="completionRing" class="progress-ring">
+            <span id="completionValue">0%</span>
+          </div>
+          <p>Syllabus completion</p>
+        </div>
+
+        <div class="hero-stats">
+          <article class="stat-card">
+            <span>Topics Tracked</span>
+            <strong id="topicsTrackedStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Notes Saved</span>
+            <strong id="notesSavedStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Quizzes Built</span>
+            <strong id="quizzesBuiltStat">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Avg Confidence</span>
+            <strong id="confidenceStat">0/5</strong>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2>Daily Sprint</h2>
+            </div>
+          </div>
+          <div id="dailyPlanList" class="stack-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Prompt Starter</p>
+              <h2>Quick Prompts</h2>
+            </div>
+          </div>
+          <div id="promptChips" class="chip-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Optional</p>
+              <h2>Voice Studio</h2>
+            </div>
+          </div>
+          <p class="support-text">
+            Use browser speech tools to dictate a question or read the latest answer aloud.
+          </p>
+          <div class="voice-actions">
+            <button id="startVoiceBtn" class="secondary-btn" type="button">Voice Input</button>
+            <button id="speakLastBtn" class="ghost-btn" type="button">Speak Answer</button>
+          </div>
+          <p id="voiceStatus" class="status-pill muted">Voice support idle</p>
+        </section>
+      </aside>
+
+      <section class="main-panels">
+        <section class="panel" id="tutorPanel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Rule-based guidance</p>
+              <h2>Tutor Chat</h2>
+            </div>
+            <div class="toolbar">
+              <span id="tutorModePill" class="status-pill">Using your notes and syllabus when available</span>
+              <button id="clearChatBtn" class="ghost-btn" type="button">Clear Chat</button>
+            </div>
+          </div>
+          <div id="chatFeed" class="chat-feed"></div>
+          <div class="composer">
+            <label class="label" for="chatInput">Ask a concept, process, coding idea, formula, or revision doubt.</label>
+            <textarea
+              id="chatInput"
+              rows="4"
+              placeholder="Example: Explain photosynthesis like I'm 14, give one real-world example, and ask me a quick check question."
+            ></textarea>
+            <div class="composer-actions">
+              <button id="askTutorBtn" class="primary-btn" type="button">Ask Tutor</button>
+              <button id="useLatestSummaryBtn" class="secondary-btn" type="button">Use Latest Summary</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid-two">
+          <section class="panel" id="summaryPanel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Notes Tool</p>
+                <h2>Summarizer</h2>
+              </div>
+              <div class="toolbar">
+                <label class="inline-field" for="summaryLengthSelect">
+                  Length
+                  <select id="summaryLengthSelect">
+                    <option value="concise">Concise</option>
+                    <option value="balanced" selected>Balanced</option>
+                    <option value="detailed">Detailed</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <label class="label" for="notesInput">Paste your class notes, textbook section, or lecture transcript.</label>
+            <textarea
+              id="notesInput"
+              rows="12"
+              placeholder="Paste notes here and the assistant will turn them into a quick study sheet with key ideas, memory hooks, and next steps."
+            ></textarea>
+            <div class="composer-actions">
+              <button id="summarizeBtn" class="primary-btn" type="button">Summarize Notes</button>
+              <button id="sendSummaryToTutorBtn" class="secondary-btn" type="button">Set as Tutor Context</button>
+              <button id="clearNotesBtn" class="ghost-btn" type="button">Clear</button>
+            </div>
+            <div id="summaryOutput" class="output-card empty-state"></div>
+          </section>
+
+          <section class="panel" id="quizPanel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Revision Tool</p>
+                <h2>Quiz Generator</h2>
+              </div>
+              <div class="toolbar wide">
+                <label class="inline-field" for="questionCountSelect">
+                  Questions
+                  <select id="questionCountSelect">
+                    <option value="4">4</option>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                  </select>
+                </label>
+                <label class="inline-field" for="quizDifficultySelect">
+                  Level
+                  <select id="quizDifficultySelect">
+                    <option value="gentle">Gentle</option>
+                    <option value="balanced" selected>Balanced</option>
+                    <option value="challenge">Challenge</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <label class="label" for="quizSourceInput">Paste a topic, chapter notes, or use the latest summary.</label>
+            <textarea
+              id="quizSourceInput"
+              rows="12"
+              placeholder="Example: Cellular respiration happens in the mitochondria and releases energy by breaking down glucose..."
+            ></textarea>
+            <div class="composer-actions">
+              <button id="generateQuizBtn" class="primary-btn" type="button">Generate Quiz</button>
+              <button id="useSummaryForQuizBtn" class="secondary-btn" type="button">Use Latest Summary</button>
+            </div>
+            <div id="quizOutput" class="output-card empty-state"></div>
+          </section>
+        </section>
+
+        <section class="panel" id="syllabusPanel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Bonus Feature</p>
+              <h2>Syllabus Tracker</h2>
+            </div>
+          </div>
+
+          <div class="syllabus-layout">
+            <div class="syllabus-form-wrap">
+              <form id="syllabusForm" class="syllabus-form">
+                <label class="label" for="unitInput">Unit or Module</label>
+                <input id="unitInput" type="text" placeholder="Unit 3">
+
+                <label class="label" for="topicInput">Topic</label>
+                <input id="topicInput" type="text" placeholder="Newton's laws of motion">
+
+                <label class="label" for="dueDateInput">Target Date</label>
+                <input id="dueDateInput" type="date">
+
+                <label class="label" for="statusInput">Status</label>
+                <select id="statusInput">
+                  <option value="Not Started">Not Started</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Reviewing">Reviewing</option>
+                  <option value="Complete">Complete</option>
+                </select>
+
+                <label class="label" for="confidenceInput">Confidence: <span id="confidenceValue">3</span>/5</label>
+                <input id="confidenceInput" type="range" min="1" max="5" value="3">
+
+                <button class="primary-btn full-width" type="submit">Add Topic</button>
+              </form>
+
+              <div class="bulk-import">
+                <label class="label" for="bulkSyllabusInput">Quick import one topic per line</label>
+                <textarea
+                  id="bulkSyllabusInput"
+                  rows="7"
+                  placeholder="Unit 1 - Introduction to cells&#10;Unit 1 - Cell membrane&#10;Unit 2 - Photosynthesis"
+                ></textarea>
+                <button id="importSyllabusBtn" class="secondary-btn full-width" type="button">Import List</button>
+              </div>
+            </div>
+
+            <div class="syllabus-content">
+              <div class="recommendations">
+                <div class="subheading">
+                  <h3>Suggested Next Steps</h3>
+                  <p>Most urgent topics based on deadline, status, and confidence.</p>
+                </div>
+                <div id="recommendationList" class="stack-list"></div>
+              </div>
+
+              <div class="topic-list-wrap">
+                <div class="subheading">
+                  <h3>Tracked Topics</h3>
+                  <p>Update confidence as you study to keep the plan realistic.</p>
+                </div>
+                <div id="syllabusList" class="stack-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+<section class="panel" id="advancedPanel">
+  <h2>Knowledge library and spaced repetition</h2>
+  <p class="support-text">Local keyword retrieval and review scheduling. No cloud AI or external data transfer. Browser voice services may use network processing.</p>
+  <p id="advancedStats"></p>
+  <label class="label" for="sourceTitle">Source title</label><input id="sourceTitle" maxlength="150">
+  <label class="label" for="sourceFile">Import TXT or Markdown</label><input id="sourceFile" type="file" accept=".txt,.md">
+  <label class="label" for="sourceText">Study material</label><textarea id="sourceText" rows="5" maxlength="100000"></textarea>
+  <button class="primary-btn" id="addSource">Save source</button><div id="libraryList"></div>
+  <label class="label" for="sourceQuery">Search your sources</label><input id="sourceQuery" maxlength="500">
+  <button class="secondary-btn" id="searchSources">Find passages</button><div id="sourceResults"></div>
+  <h3>Flashcards</h3>
+  <label class="label" for="cardFront">Question</label><input id="cardFront" maxlength="1000">
+  <label class="label" for="cardBack">Answer</label><textarea id="cardBack" rows="3" maxlength="4000"></textarea>
+  <button class="primary-btn" id="addCard">Add flashcard</button>
+  <div class="output-card"><p id="cardQuestion"></p><p id="cardAnswer" hidden></p>
+  <button class="secondary-btn" id="revealCard">Reveal</button>
+  <button class="ghost-btn" id="againCard">Review tomorrow</button>
+  <button class="ghost-btn" id="knownCard">Remembered</button></div>
+  <button class="secondary-btn" id="exportStudy">Export study data</button>
+  <p id="advancedStatus" role="status" aria-live="polite"></p>
+</section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script><script src="advanced.js"></script><script src="realm.js"></script>
+</body>
+</html>

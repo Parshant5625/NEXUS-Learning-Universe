@@ -1,0 +1,1 @@
+export function ordered(topics){return [...topics].sort((a,b)=>(a.status==="Complete")-(b.status==="Complete")||(a.dueDate||"9999").localeCompare(b.dueDate||"9999")||Number(a.confidence)-Number(b.confidence));}

@@ -1,0 +1,6 @@
+import {mastery,difficulty} from "./mastery.mjs";
+export function bossConfig(attempts,id){const l=difficulty(mastery(attempts,id));return {level:l,min:l==="challenge"?8:l==="practice"?6:5,threshold:l==="challenge"?.9:.8};}
+export function victory(s,id,c,correct,total,now=Date.now()){if(!id||!s.syllabus?.some(t=>t.id===id)||total<c.min||correct/total<c.threshold)return {won:false,first:false};const g=s.game??={xp:0,days:{},seen:{}};g.victories??={};const key=JSON.stringify([id,c.level]);const first=!Object.hasOwn(g.victories,key);if(first)g.victories[key]={topicId:id,level:c.level,correct,total,at:now};return {won:true,first};}
+export function skills(s){return (s.syllabus||[]).map(t=>{const m=mastery(s.learningAttempts||[],t.id);return {id:t.id,topic:t.topic,score:m.score,total:m.total,stage:m.total<5?"Unassessed":m.score<60?"Foundation":m.score<85?"Practice":"Advanced",victories:Object.values(s.game?.victories||{}).filter(v=>v.topicId===t.id).length};});}
+
+export function uniqueBossQuestions(qs){const seen=new Set();return qs.filter(q=>{const k=JSON.stringify([q.prompt,q.answer].map(s=>s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim()));if(seen.has(k))return false;seen.add(k);return true;});}
